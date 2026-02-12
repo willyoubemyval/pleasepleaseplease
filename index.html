@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💕</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Satisfy&family=Quicksand:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rose: #ff6b9d;
+            --deep-rose: #c9184a;
+            --blush: #ffb3c6;
+            --cream: #fff8f3;
+            --gold: #ffd700;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffc1e0 0%, #ffe5f0 50%, #fff0f8 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart-bg {
+            position: absolute;
+            font-size: 20px;
+            animation: float-hearts 10s infinite ease-in-out;
+            opacity: 0.3;
+        }
+
+        @keyframes float-hearts {
+
+            0%,
+            100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+
+            90% {
+                opacity: 0.5;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 700px;
+            width: 90%;
+        }
+
+        .stage {
+            display: none;
+            animation: fadeInScale 0.8s ease-out;
+        }
+
+        .stage.active {
+            display: block;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .question-box {
+            background: white;
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(201, 24, 74, 0.2);
+            border: 3px solid var(--blush);
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            color: var(--deep-rose);
+            margin-bottom: 15px;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--deep-rose);
+            margin-bottom: 20px;
+        }
+
+        .question {
+            font-family: 'Satisfy', cursive;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            color: var(--rose);
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .text {
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .quote {
+            font-family: 'Satisfy', cursive;
+            font-size: 1.5rem;
+            color: var(--rose);
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 179, 198, 0.1);
+            border-radius: 15px;
+            font-style: italic;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--rose) 0%, var(--deep-rose) 100%);
+            color: white;
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+
+            0%,
+            100% {
+                box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 4px 30px rgba(255, 107, 157, 0.8);
+            }
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.1);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        /* Emoji Circle */
+        .emoji-circle {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 450px;
+            margin: 40px auto;
+            position: relative;
+        }
+
+        .emoji-item {
+            background: white;
+            border: 4px solid var(--blush);
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .emoji-item:hover {
+            transform: scale(1.1) rotate(5deg);
+            border-color: var(--rose);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.3);
+        }
+
+        .emoji-item.clicked {
+            animation: emojiPop 0.6s ease-out;
+            border-color: var(--deep-rose);
+            background: linear-gradient(135deg, var(--blush) 0%, white 100%);
+        }
+
+        @keyframes emojiPop {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.3) rotate(10deg);
+            }
+        }
+
+        .emoji-item .emoji {
+            font-size: 3.5rem;
+            margin-bottom: 5px;
+        }
+
+        .emoji-item .label {
+            font-size: 0.85rem;
+            color: var(--deep-rose);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .emoji-item .checkmark {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--deep-rose);
+            color: white;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            animation: checkPop 0.3s ease-out;
+        }
+
+        .emoji-item.clicked .checkmark {
+            display: flex;
+        }
+
+        @keyframes checkPop {
+            0% {
+                transform: scale(0);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Memory reveal */
+        .memory-reveal {
+            background: rgba(255, 179, 198, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            border: 3px solid var(--blush);
+            display: none;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .memory-reveal.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .memory-text {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.8;
+            margin: 10px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--blush), var(--rose), var(--deep-rose));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .celebration {
+            font-size: 100px;
+            margin-bottom: 20px;
+            animation: rotate 1s ease-in-out;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg) scale(0);
+            }
+
+            50% {
+                transform: rotate(180deg) scale(1.2);
+            }
+
+            100% {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        .heart-explosion {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            10%,
+            30%,
+            50%,
+            70%,
+            90% {
+                transform: translateX(-10px);
+            }
+
+            20%,
+            40%,
+            60%,
+            80% {
+                transform: translateX(10px);
+            }
+        }
+
+        @keyframes colorFlash {
+
+            0%,
+            100% {
+                background: linear-gradient(135deg, #ffc1e0 0%, #ffe5f0 50%, #fff0f8 100%);
+            }
+
+            50% {
+                background: linear-gradient(135deg, #ff1744 0%, #ff6b9d 50%, #ffc1e0 100%);
+            }
+        }
+
+        @keyframes shrinkButton {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(0.7);
+            }
+        }
+
+        .body-shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        .body-flash {
+            animation: colorFlash 0.3s ease-in-out;
+        }
+
+        /* Letter Scroll Styles */
+        .scroll-container {
+            perspective: 1000px;
+            max-width: 650px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .scroll-paper {
+            background: linear-gradient(to bottom,
+                    #f5e6d3 0%,
+                    #f9f3e9 10%,
+                    #f9f3e9 90%,
+                    #f5e6d3 100%);
+            border-radius: 10px;
+            box-shadow:
+                0 10px 40px rgba(0, 0, 0, 0.3),
+                inset 0 0 30px rgba(139, 69, 19, 0.05);
+            position: relative;
+            padding: 50px 45px;
+            border: 1px solid #d4c4a8;
+            max-height: 70vh;
+            overflow: hidden;
+            animation: scrollUnroll 2s ease-out forwards;
+            transform-origin: top center;
+        }
+
+        @keyframes scrollUnroll {
+            0% {
+                transform: scaleY(0.1) rotateX(45deg);
+                opacity: 0;
+                max-height: 0;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scaleY(1) rotateX(0deg);
+                opacity: 1;
+                max-height: 70vh;
+            }
+        }
+
+        .scroll-paper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: linear-gradient(to bottom,
+                    rgba(139, 69, 19, 0.1) 0%,
+                    transparent 100%);
+            border-radius: 10px 10px 0 0;
+        }
+
+        .scroll-paper::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: linear-gradient(to top,
+                    rgba(139, 69, 19, 0.1) 0%,
+                    transparent 100%);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .letter-content {
+            font-family: 'Georgia', serif;
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #3e2723;
+            text-align: left;
+            max-height: calc(70vh - 100px);
+            overflow-y: auto;
+            padding-right: 10px;
+            animation: letterReveal 3s ease-out forwards;
+            animation-delay: 1.5s;
+            opacity: 0;
+        }
+
+        @keyframes letterReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .letter-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .letter-content::-webkit-scrollbar-track {
+            background: rgba(139, 69, 19, 0.05);
+            border-radius: 10px;
+        }
+
+        .letter-content::-webkit-scrollbar-thumb {
+            background: var(--rose);
+            border-radius: 10px;
+        }
+
+        .letter-header {
+            font-family: 'Satisfy', cursive;
+            font-size: 2rem;
+            color: var(--deep-rose);
+            margin-bottom: 25px;
+            text-align: center;
+            animation: fadeIn 2s ease-out forwards;
+            animation-delay: 2s;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .letter-content p {
+            margin-bottom: 20px;
+            text-indent: 30px;
+        }
+
+        .letter-signature {
+            margin-top: 30px;
+            text-align: right;
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+
+        .letter-ps {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        .scroll-hearts {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0px);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-15px);
+            }
+        }
+
+        .read-letter-btn {
+            margin-top: 30px;
+            animation: btnPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes btnPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .question-box {
+                padding: 30px 20px;
+            }
+
+            .emoji-circle {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .emoji-item {
+                width: 100px;
+                height: 100px;
+            }
+
+            .emoji-item .emoji {
+                font-size: 2.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="container">
+        <!-- Stage 1: Our Special Emojis -->
+        <div class="stage active" id="stage1">
+            <div class="question-box">
+                <h2>💕 Our Story in Emojis</h2>
+                <p class="text">Click each emoji to reveal a special memory of us together...</p>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <div class="emoji-circle">
+                    <div class="emoji-item" data-memory="gumamela">
+                        <div class="emoji">🌺</div>
+                        <div class="label">Gumamela</div>
+                        <div class="checkmark">✓</div>
+                    </div>
+
+                    <div class="emoji-item" data-memory="laugh">
+                        <div class="emoji">😂</div>
+                        <div class="label">Our Laughs</div>
+                        <div class="checkmark">✓</div>
+                    </div>
+
+                    <div class="emoji-item" data-memory="heart">
+                        <div class="emoji">💓</div>
+                        <div class="label">Beating Heart</div>
+                        <div class="checkmark">✓</div>
+                    </div>
+
+                    <div class="emoji-item" data-memory="sakura">
+                        <div class="emoji">🌸</div>
+                        <div class="label">Sakura</div>
+                        <div class="checkmark">✓</div>
+                    </div>
+
+                    <div class="emoji-item" data-memory="books">
+                        <div class="emoji">📚</div>
+                        <div class="label">Our Books</div>
+                        <div class="checkmark">✓</div>
+                    </div>
+
+                    <div class="emoji-item" data-memory="camera">
+                        <div class="emoji">📷</div>
+                        <div class="label">Memories</div>
+                        <div class="checkmark">✓</div>
+                    </div>
+                </div>
+
+                <div class="memory-reveal" id="memoryReveal">
+                    <p class="memory-text" id="memoryText"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stage 2: Our Quotes -->
+        <div class="stage" id="stage2">
+            <div class="question-box">
+                <h2>💕 Remember These?</h2>
+                <p class="text">These are the words that keep us strong...</p>
+
+                <div class="quote" id="quote1" style="opacity: 0;">
+                    "It's you and me against the world, don't forget that."
+                </div>
+
+                <div class="quote" id="quote2" style="opacity: 0;">
+                    "Please don't ever forget that I love you even if I am upset with you."
+                </div>
+
+                <div class="quote" id="quote3" style="opacity: 0;">
+                    "I love you, please don't forget that."
+                </div>
+
+                <div class="quote" id="quote4" style="opacity: 0;">
+                    "I'm always with you, no matter what."
+                </div>
+
+                <button class="btn btn-primary" id="continueBtn" style="margin-top: 30px; display: none;">
+                    These Mean Everything 💕
+                </button>
+            </div>
+        </div>
+
+        <!-- Stage 3: The Question -->
+        <div class="stage" id="stage3">
+            <div class="question-box">
+                <div class="celebration" style="font-size: 80px; animation: bounce 2s infinite;">🌺😂💓🌸📚📷</div>
+                <h1>So...</h1>
+                <p class="question">Will You Be My Valentine?</p>
+                <p class="text">You and me against the world, remember? 💕</p>
+
+                <div class="buttons-container">
+                    <button class="btn btn-primary" id="yesBtn">Yes! Always! 💕</button>
+                    <button class="btn btn-secondary" id="noBtn">No</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stage 4: Final Message -->
+        <div class="stage" id="stage4">
+            <div class="question-box">
+                <div class="celebration">🎉💖🎉</div>
+                <h1>I'm So Happy!</h1>
+                <p class="text" style="margin-top: 20px;">
+                    Thank you for being my everything. For all our laughs, our memories,
+                    our quiet moments with books, and every photo we've taken together.
+                </p>
+                <div class="quote">
+                    "It's you and me against the world, don't forget that."
+                </div>
+                <p class="text">
+                    I'm always with you, no matter what. I love you so much! 💕✨
+                </p>
+                <div style="font-size: 3rem; margin-top: 20px;">
+                    🌺😂💓🌸📚📷
+                </div>
+                <button class="btn btn-primary read-letter-btn" id="readLetterBtn" style="margin-top: 40px;">
+                    📜 I Wrote You a Letter... 💕
+                </button>
+            </div>
+        </div>
+
+        <!-- Stage 5: The Letter Scroll -->
+        <div class="stage" id="stage5">
+            <div class="scroll-container">
+                <div class="scroll-hearts">💕📜💕</div>
+                <div class="scroll-paper">
+                    <div class="letter-header">A Letter For You 💕</div>
+                    <div class="letter-content">
+                        <p>Hi hunn, this is one of the few letters I'll ever write.</p>
+
+                        <p>I can't believe we're already celebrating our second Valentine's Day together. I'm really,
+                            really happy to be with you. I truly am. I'm so grateful for all the moments we've
+                            shared—through the pain and the struggles, we still managed to get through everything
+                            together. I hope we continue to last. Two years is no joke, and we've lasted longer than
+                            some couples who started before or even after us. I'm proud of us.</p>
+
+                        <p>I have no regrets choosing you, and I hope you feel the same way about choosing me.</p>
+
+                        <p>When times get tough, hun, please don't ever hesitate to tell me everything, okay? I want to
+                            hear your side more. I'll always listen. And also—my money is never wasted when I see you
+                            smile. It's all worth it, every single penny.</p>
+
+                        <p>I want to apologize too for the times I hurt you. I never meant to. I'm really sorry, hunny.
+                            I love you so much.</p>
+
+                        <p><strong>We fix. We stay. And we last. Remember that!!!</strong></p>
+
+                        <p>I love you to the moon and back. I will always cherish you, even when I'm far, far away.</p>
+
+                        <div class="letter-signature">
+                            Love,<br>
+                            <strong>Lead</strong>
+                        </div>
+
+                        <div class="letter-ps">
+                            maybe your ex or idek basta happy crush or something 😌
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const memories = {
+            gumamela: "Every time I see a gumamela, I really really think about you hunn. 🌺",
+            laugh: "Your smile and laugh is my most favorite thing to see bunn. 😂",
+            heart: "My heart beats for you and only you. You're everything to me. 💓",
+            sakura: "Like sakura petals, our moments together are beautiful, chaotic but harmonious hunnieeeee.🌸",
+            books: "Your journals and your books that you love really reflects you. I love it sooooo muchhh 📚",
+            camera: "I love our photos together. You're photos are my favorite hunnbunn 📷"
+        };
+
+        let clickedCount = 0;
+        const totalEmojis = 6;
+
+        // Create floating hearts
+        function createBackgroundHearts() {
+            const hearts = ['💕', '💖', '💗', '💓', '💝', '🌺', '🌸'];
+            const heartsContainer = document.getElementById('heartsContainer');
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-bg';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        // Stage 1: Emoji clicking
+        document.querySelectorAll('.emoji-item').forEach(item => {
+            item.addEventListener('click', function () {
+                if (this.classList.contains('clicked')) return;
+
+                this.classList.add('clicked');
+                clickedCount++;
+
+                const memory = this.dataset.memory;
+                const memoryReveal = document.getElementById('memoryReveal');
+                const memoryText = document.getElementById('memoryText');
+
+                memoryText.textContent = memories[memory];
+                memoryReveal.classList.add('show');
+
+                // Update progress
+                const progress = (clickedCount / totalEmojis) * 100;
+                document.getElementById('progressFill').style.width = progress + '%';
+
+                // Create mini heart explosion
+                createMiniExplosion(this);
+
+                // If all clicked, move to next stage
+                if (clickedCount === totalEmojis) {
+                    setTimeout(() => {
+                        createHeartExplosion(document.querySelector('.emoji-circle'));
+                        setTimeout(() => goToStage(2), 1000);
+                    }, 1500);
+                }
+            });
+        });
+
+        // Stage 2: Reveal quotes one by one
+        function goToStage(stage) {
+            document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+            document.getElementById(`stage${stage}`).classList.add('active');
+
+            if (stage === 2) {
+                revealQuotes();
+            }
+        }
+
+        function revealQuotes() {
+            const quotes = ['quote1', 'quote2', 'quote3', 'quote4'];
+            quotes.forEach((id, index) => {
+                setTimeout(() => {
+                    const quote = document.getElementById(id);
+                    quote.style.transition = 'opacity 1s ease-in';
+                    quote.style.opacity = '1';
+
+                    if (index === quotes.length - 1) {
+                        setTimeout(() => {
+                            document.getElementById('continueBtn').style.display = 'inline-block';
+                        }, 1000);
+                    }
+                }, index * 1500);
+            });
+        }
+
+        document.getElementById('continueBtn').addEventListener('click', function () {
+            createHeartExplosion(this);
+            setTimeout(() => goToStage(3), 800);
+        });
+
+        // Stage 3: The question
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        let noClicks = 0;
+        let yesScale = 1;
+
+        noBtn.addEventListener('mouseenter', function () {
+            yesScale += 0.15;
+            yesBtn.style.transform = `scale(${yesScale})`;
+        });
+
+        noBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            noClicks++;
+
+            // Escalating troll messages
+            const messages = [
+                "But... it's you and me against the world! 🥺",
+                "Please don't forget that I love you... 💔",
+                "I'm always with you, no matter what... 😢",
+                "Are you SURE about this? :( 🌺",
+                "What about all our laughs?! 😂💔",
+                "The books! The photos! The memories! 📚📷",
+                "Okay, now you're just being silly... 😤",
+                "I'm not giving up! NEVER! 💪💕",
+                "Click YES or I'll keep bothering you! 😈",
+                "This button is getting smaller... see? 👀"
+            ];
+
+            if (noClicks <= messages.length) {
+                alert(messages[noClicks - 1]);
+            } else {
+                // After all messages, show random desperate pleas
+                const desperatePleas = [
+                    "PLEASE?! 🥺🥺🥺",
+                    "I'LL DO ANYTHING! 😭",
+                    "BUNN PLEASEEEE 💔💔💔",
+                    "You're breaking my heart! 💔😭",
+                    "The button is YOUR ONLY OPTION NOW! 😈"
+                ];
+                alert(desperatePleas[Math.floor(Math.random() * desperatePleas.length)]);
+            }
+
+            // Screen shake effect
+            document.body.classList.add('body-shake');
+            setTimeout(() => document.body.classList.remove('body-shake'), 500);
+
+            // Background color flash
+            if (noClicks >= 3) {
+                document.body.classList.add('body-flash');
+                setTimeout(() => document.body.classList.remove('body-flash'), 300);
+            }
+
+            // Move the No button to random position
+            const maxX = window.innerWidth - noBtn.offsetWidth - 100;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 100;
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = Math.max(50, Math.random() * maxX) + 'px';
+            noBtn.style.top = Math.max(50, Math.random() * maxY) + 'px';
+
+            // Make Yes button grow bigger
+            yesScale += 0.3;
+            yesBtn.style.transform = `scale(${yesScale})`;
+            yesBtn.style.transition = 'transform 0.3s ease';
+
+            // Shrink No button progressively
+            const noScale = Math.max(0.3, 1 - (noClicks * 0.1));
+            noBtn.style.transform = `scale(${noScale})`;
+            noBtn.style.transition = 'transform 0.3s ease';
+
+            // Change No button text to more desperate
+            if (noClicks === 3) noBtn.textContent = "No? Really? 🥺";
+            if (noClicks === 5) noBtn.textContent = "Stop clicking me! 😢";
+            if (noClicks === 7) noBtn.textContent = "Why though? 💔";
+            if (noClicks === 10) noBtn.textContent = "...";
+
+            // Change cursor to indicate desperation
+            if (noClicks >= 5) {
+                noBtn.style.cursor = 'not-allowed';
+            }
+
+            // After many clicks, make it super hard to click
+            if (noClicks >= 8) {
+                // Make button very small and fast
+                noBtn.style.animation = 'shake 0.3s infinite';
+            }
+
+            // Create sad heart explosion
+            createSadHeartExplosion(e.clientX, e.clientY);
+        });
+
+        yesBtn.addEventListener('click', function () {
+            massiveHeartExplosion();
+            setTimeout(() => goToStage(4), 1500);
+        });
+
+        // Navigate to letter scroll
+        document.getElementById('readLetterBtn').addEventListener('click', function () {
+            createHeartExplosion(this);
+            setTimeout(() => goToStage(5), 800);
+        });
+
+        // Heart effects
+        function createMiniExplosion(element) {
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 8; i++) {
+                const heart = document.createElement('div');
+                heart.textContent = '💖';
+                heart.className = 'heart-explosion';
+                heart.style.left = centerX + 'px';
+                heart.style.top = centerY + 'px';
+                heart.style.fontSize = '20px';
+
+                const angle = (Math.PI * 2 * i) / 8;
+                const velocity = 50 + Math.random() * 30;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+
+                heart.style.setProperty('--tx', tx + 'px');
+                heart.style.setProperty('--ty', ty + 'px');
+                heart.style.animation = 'explode 0.8s ease-out forwards';
+
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 800);
+            }
+        }
+
+        function createHeartExplosion(element) {
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.textContent = ['💖', '🌺', '🌸'][Math.floor(Math.random() * 3)];
+                heart.className = 'heart-explosion';
+                heart.style.left = centerX + 'px';
+                heart.style.top = centerY + 'px';
+                heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+
+                const angle = (Math.PI * 2 * i) / 30;
+                const velocity = 100 + Math.random() * 100;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+
+                heart.style.setProperty('--tx', tx + 'px');
+                heart.style.setProperty('--ty', ty + 'px');
+                heart.style.animation = 'explode 1s ease-out forwards';
+
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 1000);
+            }
+        }
+
+        function massiveHeartExplosion() {
+            const emojis = ['💖', '💕', '💗', '💝', '💓', '🌺', '🌸', '😂', '📚', '📷'];
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    const heart = document.createElement('div');
+                    heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    heart.className = 'heart-explosion';
+                    heart.style.left = x + 'px';
+                    heart.style.top = y + 'px';
+                    heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+
+                    const angle = Math.random() * Math.PI * 2;
+                    const velocity = 50 + Math.random() * 150;
+                    const tx = Math.cos(angle) * velocity;
+                    const ty = Math.sin(angle) * velocity;
+
+                    heart.style.setProperty('--tx', tx + 'px');
+                    heart.style.setProperty('--ty', ty + 'px');
+                    heart.style.animation = 'explode 2s ease-out forwards';
+
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 2000);
+                }, i * 20);
+            }
+        }
+
+        function createSadHeartExplosion(x, y) {
+            const sadEmojis = ['💔', '😢', '😭', '🥺', '😔'];
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.textContent = sadEmojis[Math.floor(Math.random() * sadEmojis.length)];
+                heart.className = 'heart-explosion';
+                heart.style.left = x + 'px';
+                heart.style.top = y + 'px';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+
+                const angle = (Math.PI * 2 * i) / 10;
+                const velocity = 50 + Math.random() * 50;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+
+                heart.style.setProperty('--tx', tx + 'px');
+                heart.style.setProperty('--ty', ty + 'px');
+                heart.style.animation = 'explode 1s ease-out forwards';
+
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 1000);
+            }
+        }
+
+        // Initialize
+        createBackgroundHearts();
+    </script>
+</body>
+
+</html>
